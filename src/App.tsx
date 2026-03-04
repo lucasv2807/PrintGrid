@@ -2,7 +2,7 @@ import { useWeb } from './hooks/useWeb'
 import { Form } from './components/form'
 
 function App() {
-  const { size, gap, ready, setReady, previewUrl } = useWeb()
+  const { size, rows, gap, ready, setReady, previewUrl } = useWeb()
 
   const goBack = () => {
     setReady(false)
@@ -23,7 +23,7 @@ function App() {
               gap: `${gap}mm`,
             }}
           >
-            {Array.from({ length: size * 30 }).map((_, i) => (
+            {Array.from({ length: size * rows }).map((_, i) => (
               <img key={i} src={previewUrl} alt="" />
             ))}
           </main>

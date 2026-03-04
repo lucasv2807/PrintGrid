@@ -24,7 +24,9 @@
 body {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  background: #e2e8f0;
 }
 
 .form {
@@ -86,11 +88,6 @@ body {
 .form input[type="number"]:focus {
   border-color: #6366f1;
   box-shadow: 0 0 0 3px rgb(99 102 241 / .15);
-}
-
-body {
-  min-height: 100vh;
-  background: #e2e8f0
 }
 
 .preview {
@@ -159,6 +156,12 @@ body {
   background: #4338ca;
 }
 
+.submit-button:disabled {
+  background: #a5b4fc;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
 .error-message {
   font-size: 0.85rem;
   color: #dc2626;
@@ -207,6 +210,43 @@ body {
 .print-button:hover {
   background: #4f46e5;
   box-shadow: 0 2px 8px rgb(99 102 241 / .3);
+}
+
+.submit-button:focus-visible,
+.back-button:focus-visible,
+.print-button:focus-visible,
+.remove-button:focus-visible,
+.form input[type="file"]:focus-visible,
+.form input[type="number"]:focus-visible {
+  outline: 3px solid rgb(99 102 241 / .35);
+  outline-offset: 2px;
+}
+
+.grid-preview-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.grid-preview-wrapper h2 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.grid-preview {
+  display: grid;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 0.5rem;
+}
+
+.grid-preview img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 0;
 }
 
 @media (max-width: 480px) {
