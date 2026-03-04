@@ -1,0 +1,249 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.print-grid {
+  display: grid;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  align-content: start;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.print-grid img {
+  width: 100%;
+  display: block;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form {
+  width: 100%;
+  max-width: 28rem;
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2.5rem 2rem;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.form h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1e293b;
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #475569;
+}
+
+.form input[type="file"] {
+  padding: 0.55rem 0.75rem;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.form input[type="file"]:hover {
+  border-color: #6366f1;
+  background: #eef2ff;
+}
+
+.form input[type="number"] {
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form input[type="number"]:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgb(99 102 241 / .15);
+}
+
+body {
+  min-height: 100vh;
+  background: #e2e8f0
+}
+
+.preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.preview img {
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.preview h2 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.remove-button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border: none;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #dc2626;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.remove-button:hover {
+  background: #fca5a5;
+}
+
+.submit-button {
+  padding: 0.65rem 1.25rem;
+  border: none;
+  border-radius: 10px;
+  background: #6366f1;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.submit-button:hover {
+  background: #4f46e5;
+  box-shadow: 0 2px 8px rgb(99 102 241 / .3);
+}
+
+.submit-button:active {
+  background: #4338ca;
+}
+
+.error-message {
+  font-size: 0.85rem;
+  color: #dc2626;
+  text-align: center;
+}
+
+.floating-actions {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.back-button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s;
+}
+
+.back-button:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.print-button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #6366f1;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.print-button:hover {
+  background: #4f46e5;
+  box-shadow: 0 2px 8px rgb(99 102 241 / .3);
+}
+
+@media (max-width: 480px) {
+  .form {
+    padding: 1.5rem 1.25rem;
+    margin: 1rem;
+    gap: 1rem;
+  }
+
+  .form h1 {
+    font-size: 1.1rem;
+  }
+
+  .preview img {
+    max-height: 120px;
+  }
+}
+
+@page {
+  margin: 0;
+}
+
+@media print {
+  .form {
+    display: none;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: none;
+  }
+
+  .print-grid {
+    height: 100vh;
+    overflow: hidden;
+  }
+}
